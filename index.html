@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Championnat BBQ NC — Inscriptions 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="eyebrow">INSCRIPTIONS OFFICIELLES 2026</div>
+        <img src="bbqnc.jpeg" alt="Championnat BBQ NC" class="hero-logo">
+        <h1>CHAMPIONNAT<br><span>BARBECUE NC</span></h1>
+        <p>Inscris ton équipe de 3 personnes à l’une des quatre sessions qualificatives.</p>
+        <button class="btn btn-primary" type="button" data-start>INSCRIRE MON ÉQUIPE</button>
+      </div>
+    </section>
+
+    <section class="registration" id="registration" hidden>
+      <form
+        name="inscriptions-bbq-nc"
+        method="POST"
+        action="/merci.html"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        id="registrationForm"
+      >
+        <input type="hidden" name="form-name" value="inscriptions-bbq-nc">
+        <p class="hidden">
+          <label>Ne pas remplir : <input name="bot-field"></label>
+        </p>
+
+        <input type="hidden" name="session" id="sessionInput">
+        <input type="hidden" name="date_session" id="sessionDateInput">
+        <input type="hidden" name="statut" value="Nouvelle inscription">
+
+        <header class="form-header">
+          <button class="icon-btn" type="button" data-back aria-label="Retour">←</button>
+          <div class="progress-wrap">
+            <div class="step-label" id="stepLabel">ÉTAPE 1 / 5</div>
+            <div class="progress"><span id="progressBar"></span></div>
+          </div>
+        </header>
+
+        <section class="step active" data-step="1">
+          <h2>CHOISIS TA SESSION</h2>
+          <p class="section-subtitle">Sélectionne la session à laquelle ton équipe participera.</p>
+
+          <div class="session-grid">
+            <button type="button" class="session-card" data-session="Foire de Bourail" data-date="Samedi 15 août 2026">
+              <span class="session-logo"><img src="bourail.jpeg" alt=""></span>
+              <span class="session-copy"><strong>FOIRE DE BOURAIL</strong><em>15 AOÛT 2026</em><small>Qualification officielle</small></span>
+              <span class="selector">✓</span>
+            </button>
+
+            <button type="button" class="session-card" data-session="Marché de Farino" data-date="Dimanche 13 septembre 2026">
+              <span class="session-logo farino">FARINO</span>
+              <span class="session-copy"><strong>MARCHÉ DE FARINO</strong><em>13 SEPT. 2026</em><small>Qualification officielle</small></span>
+              <span class="selector">✓</span>
+            </button>
+
+            <button type="button" class="session-card" data-session="Foire de Koumac" data-date="Samedi 26 septembre 2026">
+              <span class="session-logo"><img src="koumac.jpeg" alt=""></span>
+              <span class="session-copy"><strong>FOIRE DE KOUMAC</strong><em>26 SEPT. 2026</em><small>Qualification officielle</small></span>
+              <span class="selector">✓</span>
+            </button>
+
+            <button type="button" class="session-card" data-session="BBQ & Grill Festival" data-date="Samedi 17 octobre 2026">
+              <span class="session-logo"><img src="festival.jpeg" alt=""></span>
+              <span class="session-copy"><strong>BBQ & GRILL FESTIVAL</strong><em>17 OCT. 2026</em><small>Dernière qualification</small></span>
+              <span class="selector">✓</span>
+            </button>
+          </div>
+
+          <button class="btn btn-primary next" type="button" disabled>CONTINUER</button>
+        </section>
+
+        <section class="step" data-step="2">
+          <h2>TON ÉQUIPE</h2>
+          <p class="section-subtitle">Renseigne les coordonnées du capitaine et de l’équipe.</p>
+
+          <div class="form-card">
+            <label>Nom de l’équipe *
+              <input required name="nom_equipe" autocomplete="organization" placeholder="Ex. Les Fumés du Sud">
+            </label>
+
+            <label>Commune / ville *
+              <input required name="commune" placeholder="Ex. Nouméa">
+            </label>
+
+            <label>Nom et prénom du capitaine *
+              <input required name="capitaine" autocomplete="name" placeholder="Ex. Jean Dupont">
+            </label>
+
+            <label>Téléphone du capitaine *
+              <input required name="telephone_capitaine" inputmode="tel" autocomplete="tel" placeholder="Ex. 75 12 34">
+            </label>
+
+            <label>Email du capitaine *
+              <input required type="email" name="email_capitaine" autocomplete="email" placeholder="exemple@email.com">
+            </label>
+          </div>
+
+          <button class="btn btn-primary next" type="button">CONTINUER</button>
+        </section>
+
+        <section class="step" data-step="3">
+          <h2>LES 3 MEMBRES</h2>
+          <p class="section-subtitle">L’équipe doit être composée de trois personnes.</p>
+
+          <div class="form-card">
+            <label>Participant 1 — capitaine *
+              <input required name="participant_1" placeholder="Nom et prénom">
+            </label>
+
+            <label>Participant 2 *
+              <input required name="participant_2" placeholder="Nom et prénom">
+            </label>
+
+            <label>Participant 3 *
+              <input required name="participant_3" placeholder="Nom et prénom">
+            </label>
+          </div>
+
+          <button class="btn btn-primary next" type="button">CONTINUER</button>
+        </section>
+
+        <section class="step" data-step="4">
+          <h2>RÈGLEMENT</h2>
+          <p class="section-subtitle">Confirme les engagements de ton équipe.</p>
+
+          <div class="rules-card">
+            <p><strong>01</strong><span>Équipe obligatoire de 3 personnes.</span></p>
+            <p><strong>02</strong><span>Présence obligatoire le jour de la session choisie.</span></p>
+            <p><strong>03</strong><span>Respect du règlement officiel et des consignes de l’organisation.</span></p>
+            <p><strong>04</strong><span>L’inscription reste soumise à validation de l’organisation.</span></p>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" required name="reglement_accepte" value="Oui">
+            <span>J’accepte le règlement officiel.</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" required name="presence_confirmee" value="Oui">
+            <span>Je confirme la présence de mon équipe.</span>
+          </label>
+
+          <button class="btn btn-primary next" type="button">CONTINUER</button>
+        </section>
+
+        <section class="step" data-step="5">
+          <h2>RÉCAPITULATIF</h2>
+          <p class="section-subtitle">Vérifie les informations avant validation définitive.</p>
+
+          <div class="summary-card" id="summary"></div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" required name="informations_exactes" value="Oui">
+            <span>Je certifie que les informations fournies sont exactes.</span>
+          </label>
+
+          <button class="btn btn-primary" type="submit" id="submitButton">VALIDER L’INSCRIPTION</button>
+          <p class="submit-note">Après validation, l’inscription est enregistrée directement dans Netlify Forms.</p>
+        </section>
+      </form>
+    </section>
+
+    <footer class="partners">
+      <span>PARTENAIRES</span>
+      <div>
+        <img src="capnc.png" alt="CAP-NC">
+        <img src="aircalin.png" alt="Aircalin">
+        <img src="bbqstore.jpeg" alt="BBQSTORE">
+        <img src="maryd.png" alt="Mary D">
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
