@@ -88,9 +88,43 @@ form.elements['capitaine'].addEventListener('blur', () => {
   }
 });
 
-// Empêcher le double envoi
-form.addEventListener('submit', () => {
+// Envoi AJAX Netlify Forms sans redirection ni page merci.html
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
   const button = document.getElementById('submitButton');
+  const originalText = button.textContent;
   button.disabled = true;
   button.textContent = 'ENVOI EN COURS…';
+  try {
+    const formData = new FormData(form);
+    const body = new URLSearchParams();
+    formData.forEach((value, key) => body.append(key, value));
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: body.toString()
+    });
+    if (!response.ok) throw new Error(`Erreur Netlify ${response.status}`);
+    registration.hidden = true;
+    document.querySelector('.hero').hidden = true;
+    document.getElementById('successTeam').textContent = `${getValue('nom_equipe')} — ${getValue('session')}`;
+    document.getElementById('successScreen').hidden = false;
+    window.scrollTo({top:0, behavior:'smooth'});
+  } catch (error) {
+    console.error(error);
+    alert("L'inscription n'a pas pu être envoyée. Vérifie la connexion puis réessaie.");
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+});
+document.getElementById('newRegistration').addEventListener('click', () => {
+  form.reset();
+  sessionInput.value = '';
+  sessionDateInput.value = '';
+  document.querySelectorAll('.session-card').forEach(c => c.classList.remove('selected'));
+  document.querySelector('[data-step="1"] .next').disabled = true;
+  document.getElementById('successScreen').hidden = true;
+  registration.hidden = false;
+  showStep(1);
 });
